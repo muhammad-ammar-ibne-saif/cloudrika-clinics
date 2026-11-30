@@ -44,7 +44,7 @@ export default function Footer() {
                 </a>
               </li>
             ) : null}
-            <li className="text-white/70">Serving {site.markets}</li>
+            {/* <li className="text-white/70">Serving {site.markets}</li> */}
           </ul>
         </div>
       </Container>

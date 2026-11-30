@@ -6,7 +6,7 @@ export const site = {
   name: "Cloudrika",
   legalName: "Cloudrika Technologies",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.cloudrika.com",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@cloudrika.com",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "info@cloudrika.com",
   whatsappHref: whatsappNumber ? `https://wa.me/${whatsappNumber}` : "",
   markets: "Dubai, Abu Dhabi and the United Kingdom",
   description:

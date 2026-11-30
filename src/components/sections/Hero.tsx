@@ -4,10 +4,10 @@ import ChatDemo from "./ChatDemo";
 
 export default function Hero() {
   return (
-    <section className="overflow-hidden pb-20 pt-10 sm:pb-28 sm:pt-16">
-      <Container className="grid items-center gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14">
+    <section className="overflow-hidden pb-20 pt-10 sm:pb-28 sm:pt-4">
+      <Container className="grid  gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14">
         <div>
-          <h1 className="text-[2.75rem] font-bold leading-[1.02] tracking-[-0.035em] sm:text-6xl lg:text-[3.5rem] xl:text-[3.75rem]">
+          <h1 className="text-[2.75rem] font-bold leading-[1.02] lg:pt-10 tracking-[-0.035em] sm:text-6xl lg:text-[3.5rem] xl:text-[3.75rem]">
             <span className="block text-balance">Your clinic closes at six.</span>
             <span className="block text-balance">Your patients don’t.</span>
           </h1>

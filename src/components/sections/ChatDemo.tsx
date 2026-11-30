@@ -43,7 +43,7 @@ export default function ChatDemo() {
             <li
               key={message.delay}
               style={{ animationDelay: `${message.delay}ms` }}
-              className={`max-w-[82%] animate-bubble rounded-2xl px-4 py-3 text-[15px] leading-snug ${bubble[message.from]}`}
+              className={`max-w-[82%] animate-bubble rounded-2xl px-4 py-1 text-[13px] leading-snug ${bubble[message.from]}`}
             >
               {message.text}
               <span
