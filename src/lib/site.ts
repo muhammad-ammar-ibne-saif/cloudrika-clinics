@@ -10,5 +10,5 @@ export const site = {
   whatsappHref: whatsappNumber ? `https://wa.me/${whatsappNumber}` : "",
   markets: "Dubai, Abu Dhabi and the United Kingdom",
   description:
-    "Websites, search, ads and a WhatsApp receptionist that book consultations for dental and aesthetic clinics in the UAE and UK.",
+    "Websites, an AI front desk for WhatsApp and Instagram, and marketing that fill the diary for dental and aesthetic clinics in the UAE and UK.",
 } as const;

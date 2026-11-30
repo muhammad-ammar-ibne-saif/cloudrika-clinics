@@ -12,8 +12,9 @@ export default function Hero() {
             <span className="block text-balance">Your patients don’t.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-mute sm:text-xl">
-            Cloudrika builds the website, search presence and WhatsApp receptionist that answer every enquiry
-            and book the consultation, for dental and aesthetic clinics in the UAE and UK.
+            We build the website, the AI assistant and the marketing that fill your diary. The assistant
+            answers WhatsApp, Instagram and website enquiries around the clock and books them into the
+            software you already use, for dental and aesthetic clinics in the UAE and UK.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="/book">Book a free audit</ButtonLink>

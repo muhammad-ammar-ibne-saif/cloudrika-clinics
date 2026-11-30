@@ -7,6 +7,7 @@ export type CommonInput = {
   clinic: string;
   treatment: string;
   website: string;
+  software: string;
 };
 
 export type ContactInput = CommonInput & { message: string };

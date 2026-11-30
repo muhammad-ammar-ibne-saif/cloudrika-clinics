@@ -10,7 +10,7 @@ export default function Header() {
     <header className="sticky top-0 z-40 border-b border-shade/70 bg-porcelain/90 backdrop-blur">
       <Container className="flex h-16 items-center justify-between gap-4">
         <Wordmark />
-        <nav aria-label="Main" className="hidden items-center gap-9 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}

@@ -11,8 +11,9 @@ export default function Cta() {
             See where your clinic loses enquiries.
           </h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85">
-            Book a 30 minute call. We review your website, search listing and response times beforehand, then
-            show you three fixes you can make whether or not you work with us.
+            Book a 30 minute call. Beforehand we review your website, search listing and how fast your clinic
+            answers an enquiry after hours, then show you three fixes you can make whether or not you work
+            with us.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="/book" variant="light">

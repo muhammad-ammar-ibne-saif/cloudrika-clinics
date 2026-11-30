@@ -32,6 +32,7 @@ const readCommon = (form: FormData): { values: CommonInput; errors: FieldErrors 
     clinic: read(form, "clinic", 100),
     treatment: read(form, "treatment", 40),
     website: website ?? "",
+    software: read(form, "software", 60),
   };
   const errors: FieldErrors = {};
 

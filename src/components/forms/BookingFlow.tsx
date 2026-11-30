@@ -212,6 +212,14 @@ export default function BookingFlow(props: Props) {
               error={errors.website}
             />
           </Field>
+          <Field label="Booking or CRM software (optional)" name="software" error={errors.software}>
+            <TextInput
+              name="software"
+              placeholder="Name of your software, or none"
+              defaultValue={values.software}
+              error={errors.software}
+            />
+          </Field>
           <ChipGroup
             legend="Which treatment do you want more patients for?"
             name="treatment"

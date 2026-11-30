@@ -12,7 +12,8 @@ export default function Offers() {
             Three services that work as one system.
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-mute">
-            Start with the one that fixes your biggest leak. Each is useful alone and stronger with the others.
+            Most clinics start with the website, add the AI front desk, then grow with marketing. Each is useful
+            alone and stronger with the others.
           </p>
         </Reveal>
         <div className="mt-12 sm:mt-16">
