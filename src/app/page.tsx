@@ -1,48 +1,54 @@
-import type { Metadata } from "next";
-import ContactForm from "@/components/forms/ContactForm";
-import Container from "@/components/ui/Container";
-import Icon from "@/components/ui/Icon";
+import Cta from "@/components/sections/Cta";
+import Faq from "@/components/sections/Faq";
+import Hero from "@/components/sections/Hero";
+import HowItWorks from "@/components/sections/HowItWorks";
+import Journey from "@/components/sections/Journey";
+import Offers from "@/components/sections/Offers";
+import Pilot from "@/components/sections/Pilot";
+import Software from "@/components/sections/Software";
+import Treatments from "@/components/sections/Treatments";
+import { faqs } from "@/lib/content";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Tell us about your clinic and what you want more patients for. We reply within one working day.",
-  alternates: { canonical: "/contact" },
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      name: site.name,
+      legalName: site.legalName,
+      url: site.url,
+      email: site.email,
+      description: site.description,
+      areaServed: ["United Arab Emirates", "United Kingdom"],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    },
+  ],
 };
 
-export default function ContactPage() {
+export default function HomePage() {
   return (
-    <Container className="grid gap-12 pb-24 pt-12 sm:pt-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-      <div>
-        <h1 className="text-4xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-6xl">
-          Tell us about your clinic.
-        </h1>
-        <p className="mt-5 max-w-md text-lg leading-relaxed text-mute">
-          Share what you want more patients for and where enquiries slip away. We reply within one working
-          day.
-        </p>
-        <ul className="mt-10 flex flex-col gap-4 text-base">
-          <li className="flex items-center gap-3">
-            <Icon name="mail" className="text-curing" />
-            <a href={`mailto:${site.email}`} className="transition hover:text-curing">
-              {site.email}
-            </a>
-          </li>
-          {site.whatsappHref ? (
-            <li className="flex items-center gap-3">
-              <Icon name="chat" className="text-curing" />
-              <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="transition hover:text-curing">
-                Message us on WhatsApp
-              </a>
-            </li>
-          ) : null}
-          <li className="flex items-center gap-3 text-mute">
-            <Icon name="clock" className="text-curing" />
-            Serving {site.markets}
-          </li>
-        </ul>
-      </div>
-      <ContactForm />
-    </Container>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
+      <Hero />
+      <Journey />
+      <Offers />
+      <HowItWorks />
+      <Software />
+      <Treatments />
+      <Pilot />
+      <Faq />
+      <Cta />
+    </>
   );
 }
