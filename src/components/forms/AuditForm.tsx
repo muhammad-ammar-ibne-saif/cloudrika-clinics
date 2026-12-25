@@ -18,7 +18,7 @@ export default function AuditForm() {
 
   if (state.status === "success") {
     return (
-      <StatusPanel className="animate-rise self-start rounded-md bg-white p-6 sm:p-10">
+      <StatusPanel className="animate-rise rounded-3xl bg-white p-6 shadow-[0_24px_60px_-30px_rgba(51,88,255,0.35)] sm:p-10">
         <SuccessMark className="mb-5" />
         <h3 className="text-item font-semibold">We have your request.</h3>
         <p className="mt-3 text-lg leading-relaxed text-mute">
@@ -39,7 +39,7 @@ export default function AuditForm() {
       id={AUDIT_FORM_ID}
       action={action}
       noValidate
-      className="relative grid gap-5 self-start rounded-md bg-white p-5 sm:p-10"
+      className="relative grid gap-5 rounded-3xl bg-white p-6 shadow-[0_24px_60px_-30px_rgba(51,88,255,0.35)] sm:p-9"
     >
       {state.status === "error" ? (
         <p role="alert" className="rounded-md border border-gingiva-deep px-4 py-3 text-base font-medium text-gingiva-deep">
@@ -89,10 +89,9 @@ export default function AuditForm() {
         aria-hidden="true"
         className="absolute left-[-9999px] h-0 w-0 opacity-0"
       />
-      <SubmitButton pendingLabel="Sending">Get my free audit</SubmitButton>
+      <SubmitButton pendingLabel="Sending">Get my free clinic audit</SubmitButton>
       <p className="text-sm leading-relaxed text-mute">
-        We use these details to prepare your audit and reply to you. If you finished the five questions above,
-        the result is sent too. <PrivacyLink />
+        We use these details to prepare your audit and reply to you. If you answered the self-check above, your answers and score are sent too. <PrivacyLink />
       </p>
     </form>
   );

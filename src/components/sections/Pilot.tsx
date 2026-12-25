@@ -23,17 +23,17 @@ const ask = [
 
 export default function Pilot() {
   return (
-    <section id="pilot" className="scroll-mt-16 py-16 sm:py-24">
+    <section id="pilot" className="scroll-mt-16 pb-20 pt-6 sm:pb-28">
       <Container className="grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
         <div className="lg:sticky lg:top-24 lg:self-start">
-          <h2 className="text-section font-semibold">Try it for 30 days before you commit.</h2>
+          <h1 className="text-hero font-semibold">Try it for 30 days before you commit.</h1>
           <p className="mt-4 max-w-lg text-lg leading-relaxed text-mute">
             We are new and have no published case studies yet. The founding pilot is how we earn them, with a
             small number of clinics in Dubai, Abu Dhabi and the UK.
           </p>
           <div className="mt-8 grid gap-6 text-base leading-relaxed sm:grid-cols-2 lg:grid-cols-1">
             <div>
-              <h3 className="text-lg font-semibold">What you get</h3>
+              <h2 className="text-lg font-semibold">What you get</h2>
               <ul className="mt-2 list-disc pl-5 text-mute">
                 {get.map((item) => (
                   <li key={item}>{item}</li>
@@ -41,7 +41,7 @@ export default function Pilot() {
               </ul>
             </div>
             <div>
-              <h3 className="text-lg font-semibold">What we ask</h3>
+              <h2 className="text-lg font-semibold">What we ask</h2>
               <ul className="mt-2 list-disc pl-5 text-mute">
                 {ask.map((item) => (
                   <li key={item}>{item}</li>
@@ -50,10 +50,10 @@ export default function Pilot() {
             </div>
           </div>
           <ButtonLink href="/#audit" className="mt-8">
-            Get a free audit
+            Get your free clinic audit
           </ButtonLink>
         </div>
-        <ol className="self-start rounded-md bg-white p-5 sm:p-8">
+        <ol className="self-start rounded-3xl bg-sky/70 p-5 sm:p-8">
           {rows.map((row) => (
             <li
               key={row.title}
@@ -67,7 +67,7 @@ export default function Pilot() {
                   {Array.from({ length: row.count }, (_, day) => (
                     <span
                       key={day}
-                      className="flex h-9 items-center justify-center rounded bg-porcelain text-sm tabular-nums"
+                      className="flex h-9 items-center justify-center rounded-lg bg-white text-sm tabular-nums"
                     >
                       {row.first + day}
                     </span>
@@ -75,7 +75,7 @@ export default function Pilot() {
                 </div>
               </div>
               <div>
-                <h3 className="text-lg font-semibold leading-snug">{row.title}</h3>
+                <h2 className="text-lg font-semibold leading-snug">{row.title}</h2>
                 <p className="mt-1 text-base leading-relaxed text-mute">{row.text}</p>
               </div>
             </li>

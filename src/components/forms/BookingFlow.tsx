@@ -18,6 +18,7 @@ import { initialState } from "@/lib/types";
 import Calendar from "./Calendar";
 import Confirmation from "./Confirmation";
 import { ChipGroup, Field, TextArea, TextInput } from "./Field";
+import PhoneInput from "./PhoneInput";
 import PrivacyLink from "./PrivacyLink";
 import SubmitButton from "./SubmitButton";
 
@@ -111,7 +112,7 @@ export default function BookingFlow(props: Props) {
               aria-pressed={state.tz === item.id}
               onClick={() => dispatch({ type: "timezone", tz: item.id })}
               className={`h-10 rounded-full px-5 text-sm font-medium transition ${
-                state.tz === item.id ? "bg-ink text-white" : "hover:bg-porcelain"
+                state.tz === item.id ? "bg-curing text-white" : "hover:bg-porcelain"
               }`}
             >
               {item.label} time
@@ -145,8 +146,8 @@ export default function BookingFlow(props: Props) {
                         onClick={() => dispatch({ type: "slot", slot: time })}
                         className={`h-12 w-full rounded-xl border text-sm font-medium transition ${
                           slot === time
-                            ? "border-ink bg-ink text-white"
-                            : "border-shade bg-white hover:border-ink"
+                            ? "border-curing bg-curing text-white"
+                            : "border-shade bg-white hover:border-curing"
                         }`}
                       >
                         {slotTime(time, state.tz)}
@@ -165,7 +166,7 @@ export default function BookingFlow(props: Props) {
 
       <div>
         <Step number={3} title="Your details" />
-        <div className="grid gap-5 rounded-[1.75rem] bg-white p-5 sm:p-8">
+        <div className="grid gap-5 rounded-3xl border-2 border-sky-deep bg-white p-5 sm:p-8">
           <p
             className={`flex items-start gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${
               when ? "bg-curing/10 text-ink" : "bg-porcelain text-mute"
@@ -191,17 +192,7 @@ export default function BookingFlow(props: Props) {
               error={errors.email}
             />
           </Field>
-          <Field label="WhatsApp number" name="phone" error={errors.phone}>
-            <TextInput
-              name="phone"
-              type="tel"
-              autoComplete="tel"
-              inputMode="tel"
-              placeholder="+971 50 000 0000"
-              defaultValue={values.phone}
-              error={errors.phone}
-            />
-          </Field>
+          <PhoneInput error={errors.phone} values={values} />
           <Field label="Clinic website (optional)" name="website" error={errors.website}>
             <TextInput
               name="website"

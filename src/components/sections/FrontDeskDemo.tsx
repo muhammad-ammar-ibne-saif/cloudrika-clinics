@@ -2,17 +2,25 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import LogoMark from "@/components/ui/LogoMark";
-import { demoDay, demoQuestions } from "@/lib/content";
+import { demoDay, demoQuestions } from "@/lib/demo";
 
-type Progress = { question?: string; slot?: string };
+type Progress = { question?: string; detail?: string; slot?: string; staff?: boolean };
 
 const choice =
-  "min-h-11 rounded-md border border-white/60 px-4 py-2 text-left text-base font-medium transition hover:border-white hover:bg-white hover:text-ink";
+  "min-h-11 rounded-md border border-curing/60 bg-white px-4 py-2 text-left text-base font-medium text-curing-deep transition hover:border-curing hover:bg-curing hover:text-white";
 
-function Bubble({ from, late = false, children }: { from: "patient" | "assistant"; late?: boolean; children: ReactNode }) {
+const speakers = {
+  patient: { label: "Patient: ", side: "self-end", bubble: "bg-white text-ink" },
+  assistant: { label: "Assistant: ", side: "self-start", bubble: "bg-curing text-white" },
+  staff: { label: "Reception: ", side: "self-start", bubble: "border-2 border-ink bg-white text-ink" },
+} as const;
+
+function Bubble({ from, late = false, children }: { from: keyof typeof speakers; late?: boolean; children: ReactNode }) {
+  const speaker = speakers[from];
+
   return (
-    <div className={`relative flex max-w-[88%] items-end gap-2 ${from === "patient" ? "self-end" : "self-start"}`}>
-      {from === "assistant" ? <LogoMark size={28} tone="onDark" className="mb-1" /> : null}
+    <div className={`relative flex max-w-[88%] items-end gap-2 ${speaker.side}`}>
+      {from === "assistant" ? <LogoMark size={28} className="mb-1" /> : null}
       {late ? (
         <span aria-hidden="true" className="absolute bottom-0 left-9 flex h-11 w-14 animate-typing items-center justify-center rounded-md bg-curing">
           <LogoMark size={26} tone="mono" motion="loading" />
@@ -20,11 +28,9 @@ function Bubble({ from, late = false, children }: { from: "patient" | "assistant
       ) : null}
       <p
         style={late ? { animationDelay: "1100ms" } : undefined}
-        className={`animate-rise rounded-md px-4 py-3 text-base leading-snug ${
-          from === "patient" ? "bg-white text-ink" : "bg-curing text-white"
-        }`}
+        className={`animate-rise rounded-md px-4 py-3 text-base leading-snug ${speaker.bubble}`}
       >
-        <span className="sr-only">{from === "patient" ? "Patient: " : "Assistant: "}</span>
+        <span className="sr-only">{speaker.label}</span>
         {children}
       </p>
     </div>
@@ -41,27 +47,41 @@ export default function FrontDeskDemo() {
   };
 
   const question = demoQuestions.find((item) => item.id === progress.question);
-  const offering = Boolean(question && !question.handover);
-  const finished = Boolean(progress.slot || question?.handover);
-  const status = progress.slot
-    ? `Booked for Thursday ${progress.slot}. Reception sees it in the morning like any other booking.`
-    : question?.handover
-      ? "Passed to your team with the whole conversation. No booking was made and no medical advice was given."
-      : question
-        ? "The assistant found two free times and offered them. Nothing is booked yet."
-        : "Quiet so far. Send a message to see what your team would find in the morning.";
+  const handover = Boolean(question && !question.qualify);
+  const offering = Boolean(progress.detail && !progress.slot);
+  const settled = Boolean(progress.slot || handover);
+
+  const prompt = progress.staff
+    ? "Reception has taken over and the assistant has stopped."
+    : settled
+      ? "The conversation is waiting for your team."
+      : progress.detail
+        ? "Choose an appointment"
+        : question
+          ? "Answer the assistant"
+          : "Choose a message to send";
+
+  const notice = progress.slot
+    ? `New booking: Thursday ${progress.slot}. ${question?.topic}. ${progress.detail}.`
+    : handover
+      ? "A patient asked a clinical question. The assistant gave no advice. Please reply."
+      : progress.detail
+        ? "Two free times offered. Nothing is booked yet."
+        : question
+          ? "New enquiry. The assistant is asking what the patient needs."
+          : "Quiet so far. Send a message to see what your team would receive.";
 
   return (
-    <div className="grid overflow-hidden rounded-md lg:grid-cols-[1.15fr_1fr]">
-      <div className="on-ink flex flex-col bg-ink p-5 text-white sm:p-8">
+    <div className="grid overflow-hidden rounded-3xl border-2 border-sky-deep lg:grid-cols-[1.15fr_1fr]">
+      <div className="flex flex-col bg-sky p-5 sm:p-8">
         <h3 className="text-item font-semibold">You are the patient</h3>
-        <p className="mt-1 text-base text-white/80">Marina Smile Clinic, 11:40 pm. The clinic is closed.</p>
+        <p className="mt-1 text-base text-mute">Marina Smile Clinic, 11:40 pm. The clinic is closed.</p>
         <div
           ref={chat}
           tabIndex={-1}
           role="log"
           aria-label="Sample chat"
-          className="mt-6 flex min-h-[21rem] flex-col gap-3 outline-none"
+          className="mt-6 flex min-h-[27rem] flex-col gap-3 outline-none"
         >
           <Bubble from="assistant">Hello, this is the clinic’s assistant. How can I help?</Bubble>
           {question ? (
@@ -72,19 +92,31 @@ export default function FrontDeskDemo() {
               </Bubble>
             </>
           ) : null}
+          {progress.detail ? (
+            <>
+              <Bubble from="patient">{progress.detail}</Bubble>
+              <Bubble from="assistant" late>
+                Thank you. Dr. Rana has two free consultation times on Thursday. Which suits you?
+              </Bubble>
+            </>
+          ) : null}
           {progress.slot ? (
             <>
               <Bubble from="patient">Thursday at {progress.slot}, please.</Bubble>
               <Bubble from="assistant" late>
-                Booked for Thursday at {progress.slot} with Dr. Rana. I will send a reminder the day before.
+                Booked for Thursday at {progress.slot}. I will send a reminder the day before.
               </Bubble>
             </>
           ) : null}
+          {progress.staff ? (
+            <Bubble from="staff">
+              Good morning, this is reception.{" "}
+              {progress.slot ? "I can see your booking and I am here if you have questions." : "I have your question and will check it with the dentist now."}
+            </Bubble>
+          ) : null}
         </div>
-        <div className="mt-6 min-h-[10.5rem] border-t border-white/25 pt-5 sm:min-h-[7.5rem]">
-          <p className="text-base text-white/80">
-            {finished ? "That is the whole conversation." : question ? "Choose a time" : "Choose a message to send"}
-          </p>
+        <div className="mt-6 min-h-[10.5rem] border-t border-sky-deep pt-5 sm:min-h-[8.5rem]">
+          <p className="text-base text-mute">{prompt}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {!question
               ? demoQuestions.map((item) => (
@@ -93,23 +125,31 @@ export default function FrontDeskDemo() {
                   </button>
                 ))
               : null}
-            {offering && !progress.slot
+            {question?.qualify && !progress.detail
+              ? question.qualify.map((detail) => (
+                  <button key={detail} type="button" className={choice} onClick={() => advance({ ...progress, detail })}>
+                    {detail}
+                  </button>
+                ))
+              : null}
+            {offering
               ? demoDay
                   .filter((entry) => entry.free)
                   .map((entry) => (
                     <button
                       key={entry.time}
                       type="button"
-                      className={choice}
+                      className={`${choice} min-w-[9.5rem]`}
                       onClick={() => advance({ ...progress, slot: entry.time })}
                     >
-                      Thursday {entry.time}
+                      <span className="block text-sm font-normal">Thursday, Dr. Rana</span>
+                      {entry.time}
                     </button>
                   ))
               : null}
-            {finished ? (
+            {question ? (
               <button type="button" className={choice} onClick={() => advance({})}>
-                Try another message
+                Start again
               </button>
             ) : null}
           </div>
@@ -121,7 +161,7 @@ export default function FrontDeskDemo() {
         <ol className="mt-6">
           {demoDay.map((entry) => {
             const booked = progress.slot === entry.time;
-            const offered = offering && !progress.slot && entry.free;
+            const offered = offering && entry.free;
             return (
               <li
                 key={entry.time}
@@ -145,9 +185,21 @@ export default function FrontDeskDemo() {
             );
           })}
         </ol>
-        <p role="status" className="mt-6 min-h-[4.5rem] text-base leading-relaxed">
-          {status}
-        </p>
+        <div className="mt-6 min-h-[8.5rem] border-l-4 border-curing pl-4">
+          <h4 className="text-base font-semibold">Notification to your team</h4>
+          <p role="status" className="mt-1 text-base leading-relaxed">
+            {notice}
+          </p>
+          {settled && !progress.staff ? (
+            <button
+              type="button"
+              onClick={() => advance({ ...progress, staff: true })}
+              className="mt-3 h-11 rounded-full border border-curing/60 px-5 text-curing-deep text-base font-medium transition hover:border-curing hover:bg-curing hover:text-white"
+            >
+              Take over as reception
+            </button>
+          ) : null}
+        </div>
       </div>
     </div>
   );

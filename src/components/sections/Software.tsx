@@ -12,8 +12,8 @@ export default function Software() {
             usually missing.
           </p>
         </div>
-        <div className="mt-10 grid overflow-hidden rounded-md sm:mt-14 lg:grid-cols-[1fr_1.25fr]">
-          <div className="bg-porcelain p-6 sm:p-10">
+        <div className="mt-10 grid overflow-hidden rounded-3xl border-2 border-sky-deep sm:mt-14 lg:grid-cols-[1fr_1.25fr]">
+          <div className="bg-white p-6 sm:p-10">
             <h3 className="text-item font-semibold">What stays</h3>
             <ul className="mt-5 text-base leading-relaxed">
               {softwareKeeps.map((item) => (
@@ -23,11 +23,11 @@ export default function Software() {
               ))}
             </ul>
           </div>
-          <div className="bg-curing p-6 text-white sm:p-10">
+          <div className="bg-sky p-6 sm:p-10">
             <h3 className="text-item font-semibold">What the assistant adds</h3>
             <ul className="mt-5 text-base leading-relaxed">
               {softwareAdds.map((item) => (
-                <li key={item} className="border-t border-white/40 py-3">
+                <li key={item} className="border-t border-sky-deep py-3">
                   {item}
                 </li>
               ))}

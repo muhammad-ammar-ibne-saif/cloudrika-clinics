@@ -1,4 +1,5 @@
 import { createMongoStore } from "./mongoStore";
+import { canNotify } from "./notify";
 import type { BookingRecord, LeadRecord } from "./types";
 
 export interface Store {
@@ -41,4 +42,4 @@ const uri = process.env.MONGODB_URI;
 export const store: Store = uri ? createMongoStore(uri) : memoryStore;
 
 export const canReceive = (): boolean =>
-  store.durable || Boolean(process.env.LEAD_WEBHOOK_URL) || process.env.NODE_ENV !== "production";
+  store.durable || canNotify() || process.env.NODE_ENV !== "production";

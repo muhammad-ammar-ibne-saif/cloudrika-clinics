@@ -7,6 +7,7 @@ import SuccessMark from "@/components/ui/SuccessMark";
 import { treatmentOptions } from "@/lib/content";
 import { initialState } from "@/lib/types";
 import { ChipGroup, Field, TextArea, TextInput } from "./Field";
+import PhoneInput from "./PhoneInput";
 import PrivacyLink from "./PrivacyLink";
 import SubmitButton from "./SubmitButton";
 
@@ -17,7 +18,7 @@ export default function ContactForm() {
 
   if (state.status === "success") {
     return (
-      <StatusPanel className="animate-rise rounded-[2rem] bg-white p-8 sm:p-10">
+      <StatusPanel className="animate-rise rounded-3xl border-2 border-sky-deep bg-white p-8 sm:p-10">
         <SuccessMark className="mb-5" />
         <h2 className="text-3xl font-semibold tracking-tight">Message received.</h2>
         <p className="mt-3 text-lg leading-relaxed text-mute">
@@ -28,7 +29,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form action={action} noValidate className="grid gap-5 rounded-[2rem] bg-white p-6 sm:p-10">
+    <form action={action} noValidate className="grid gap-5 rounded-3xl border-2 border-sky-deep bg-white p-6 sm:p-10">
       {state.status === "error" ? (
         <p role="alert" className="rounded-xl bg-gingiva/30 px-4 py-3 text-sm font-medium text-gingiva-deep">
           {state.message}
@@ -51,17 +52,7 @@ export default function ContactForm() {
             error={errors.email}
           />
         </Field>
-        <Field label="WhatsApp number" name="phone" error={errors.phone}>
-          <TextInput
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            inputMode="tel"
-            placeholder="+971 50 000 0000"
-            defaultValue={values.phone}
-            error={errors.phone}
-          />
-        </Field>
+        <PhoneInput error={errors.phone} values={values} />
       </div>
       <Field label="Clinic website (optional)" name="website" error={errors.website}>
         <TextInput

@@ -2,6 +2,8 @@
 
 import { randomUUID } from "node:crypto";
 import { headers } from "next/headers";
+import { sendEmail } from "@/lib/email";
+import { TIMEZONES, keyLabel, slotDateKey, slotTime } from "@/lib/format";
 import { notify } from "@/lib/notify";
 import { allow } from "@/lib/rateLimit";
 import { SLOT_MS, openSlotIndexes } from "@/lib/slots";
@@ -46,7 +48,7 @@ const decoy: ActionState = { status: "success", message: "Received.", ref: "OK" 
 
 const receiveLead = async (lead: LeadRecord): Promise<boolean> => {
   if (!canReceive()) {
-    console.error("lead refused: set MONGODB_URI or LEAD_WEBHOOK_URL");
+    console.error("lead refused: set MONGODB_URI or LEAD_WEBHOOK_URL or email settings");
     return false;
   }
 
@@ -120,12 +122,23 @@ export async function submitBooking(_previous: ActionState, form: FormData): Pro
   const startIso = start.toISOString();
   const endIso = new Date(start.getTime() + SLOT_MS).toISOString();
 
-  await notify({ type: "booking", ref, startIso, endIso, ...data });
+  const zone = TIMEZONES.find((item) => item.id === data.timezone)?.label ?? "";
+  const when = `${keyLabel(slotDateKey(data.slot, data.timezone))}, ${slotTime(data.slot, data.timezone)} ${zone} time`;
+
+  const [, emailed] = await Promise.all([
+    notify({ type: "booking", ref, when, startIso, endIso, ...data }),
+    sendEmail({
+      to: [data.email],
+      subject: "Your free clinic audit call is booked",
+      text: `Your 30 minute audit call with ${site.name} is booked.\n\n${when}\nReference: ${ref}\n\nWe will email you how to join before the call. To change or cancel it, reply to this email or write to ${site.email}.\n\nIf you did not book this, tell us and we will remove it.`,
+      replyTo: site.email,
+    }),
+  ]);
 
   return {
     status: "success",
     message: "Booked.",
     ref,
-    booking: { ref, name: data.name, startIso, endIso },
+    booking: { ref, name: data.name, startIso, endIso, emailed },
   };
 }

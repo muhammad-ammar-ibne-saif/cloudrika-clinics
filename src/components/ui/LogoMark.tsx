@@ -1,38 +1,52 @@
-import { MOON_PATH, TOOTH_CENTRED, TOOTH_IN_LOGO, TOOTH_PATH } from "@/lib/logo";
+import { EYES, EYE_RADIUS, SMILE_PATH, SMILE_WIDTH } from "@/lib/logo";
+import { cn } from "@/lib/utils";
 
 type Props = {
-  size?: number;
-  tone?: "onLight" | "onDark" | "mono";
-  motion?: "still" | "loading" | "arrive";
+  size?: number | string;
+  tone?: "colour" | "mono";
+  motion?: "idle" | "loading" | "arrive" | "still";
   className?: string;
 };
 
-const colours = {
-  onLight: { moon: "fill-curing", tooth: "fill-ink" },
-  onDark: { moon: "fill-curing", tooth: "fill-white" },
-  mono: { moon: "fill-current", tooth: "fill-current" },
+const BOX = 64;
+
+const rolls = {
+  idle: "animate-smile",
+  loading: "animate-smile-fast",
+  arrive: "animate-smile-once",
+  still: "",
 } as const;
 
-const motions = {
-  still: { moon: "group-hover/logo:animate-orbit-once", tooth: "" },
-  loading: { moon: "animate-orbit", tooth: "animate-breathe" },
-  arrive: { moon: "animate-orbit-once", tooth: "animate-pop" },
-} as const;
+const share = (value: number): string => `${(value / BOX) * 100}%`;
 
-export default function LogoMark({ size = 32, tone = "onLight", motion = "still", className = "" }: Props) {
-  const colour = colours[tone];
-  const move = motions[motion];
+export default function LogoMark({ size = 32, tone = "colour", motion = "idle", className }: Props) {
+  const mono = tone === "mono";
 
   return (
-    <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true" className={`shrink-0 ${className}`}>
-      <path d={MOON_PATH} className={`origin-center ${colour.moon} ${move.moon}`} />
-      <g className={`origin-center [transform-box:fill-box] ${move.tooth}`}>
-        <path
-          d={TOOTH_PATH}
-          transform={motion === "still" ? TOOTH_IN_LOGO : TOOTH_CENTRED}
-          className={colour.tooth}
-        />
-      </g>
-    </svg>
+    <span aria-hidden="true" className={cn("relative inline-block shrink-0", className)} style={{ width: size, height: size }}>
+      <span data-roll className={cn("absolute inset-0 will-change-transform", rolls[motion])}>
+        <svg viewBox={`0 0 ${BOX} ${BOX}`} className="block h-full w-full">
+          <path
+            d={SMILE_PATH}
+            fill="none"
+            strokeWidth={SMILE_WIDTH}
+            strokeLinecap="round"
+            className={mono ? "stroke-current" : "stroke-curing"}
+          />
+        </svg>
+        {EYES.map((eye) => (
+          <span
+            key={eye.y}
+            className={cn("absolute rounded-full", mono ? "bg-current" : "bg-ink", motion !== "still" && "animate-blink")}
+            style={{
+              left: share(eye.x - EYE_RADIUS),
+              top: share(eye.y - EYE_RADIUS),
+              width: share(EYE_RADIUS * 2),
+              height: share(EYE_RADIUS * 2),
+            }}
+          />
+        ))}
+      </span>
+    </span>
   );
 }

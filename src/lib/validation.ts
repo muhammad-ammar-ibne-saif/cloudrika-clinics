@@ -1,11 +1,12 @@
 import { offers, treatmentOptions } from "./content";
+import { cleanAnswers, encodeAnswers, scoreAnswers } from "./diagnostic";
 import { TIMEZONES } from "./format";
+import { fullPhone } from "./phone";
 import type { AuditInput, BookingInput, CommonInput, ContactInput, FieldErrors } from "./types";
 
 export type Parsed<T> = { ok: true; data: T } | { ok: false; errors: FieldErrors };
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const phonePattern = /^\+?[0-9\s().\-]{7,20}$/;
 
 const read = (form: FormData, key: string, max: number): string => {
   const value = form.get(key);
@@ -25,10 +26,11 @@ const normaliseSite = (raw: string): string | null => {
 
 const readCommon = (form: FormData): { values: CommonInput; errors: FieldErrors } => {
   const website = normaliseSite(read(form, "website", 200));
+  const phone = fullPhone(read(form, "dialCode", 6), read(form, "phone", 24));
   const values: CommonInput = {
     name: read(form, "name", 80),
     email: read(form, "email", 120).toLowerCase(),
-    phone: read(form, "phone", 24),
+    phone: phone ?? "",
     clinic: read(form, "clinic", 100),
     treatment: read(form, "treatment", 40),
     website: website ?? "",
@@ -38,7 +40,7 @@ const readCommon = (form: FormData): { values: CommonInput; errors: FieldErrors 
 
   if (values.name.length < 2) errors.name = "Enter your full name.";
   if (!emailPattern.test(values.email)) errors.email = "Enter a valid email, like name@clinic.com.";
-  if (!phonePattern.test(values.phone)) errors.phone = "Enter a phone or WhatsApp number with the country code.";
+  if (!phone) errors.phone = "Enter a full number. For another country, start with + and the country code.";
   if (values.clinic.length < 2) errors.clinic = "Enter your clinic name.";
   if (!treatmentOptions.includes(values.treatment)) errors.treatment = "Choose the treatment you want more patients for.";
   if (website === null) errors.website = "Enter a valid website address, like clinic.com.";
@@ -66,6 +68,8 @@ export const parseAudit = (form: FormData): Parsed<AuditInput> => {
 
   const { name, email, clinic, website } = values;
   const startWith = read(form, "startWith", 20);
+  const answers = cleanAnswers(read(form, "checkAnswers", 300));
+  const score = scoreAnswers(answers);
 
   return {
     ok: true,
@@ -75,7 +79,9 @@ export const parseAudit = (form: FormData): Parsed<AuditInput> => {
       clinic,
       website,
       marketing: form.get("marketing") === "yes" ? "yes" : "no",
-      startWith: offers.some((offer) => offer.id === startWith) ? startWith : "",
+      startWith: score.complete && offers.some((offer) => offer.id === startWith) ? startWith : "",
+      checkScore: score.complete ? `${score.overall}/100` : "",
+      checkAnswers: encodeAnswers(answers),
     },
   };
 };

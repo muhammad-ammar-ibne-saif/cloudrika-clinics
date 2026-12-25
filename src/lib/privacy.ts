@@ -20,10 +20,10 @@ export const privacySections: readonly PrivacySection[] = [
     id: "collect",
     title: "What we collect",
     items: [
-      { text: "Audit form: your name, work email, clinic name, clinic website if you give one, and whether you want marketing emails. If you finish the five questions, we also receive the suggested starting service, not your individual answers." },
+      { text: "Audit form: your name, work email, clinic name, clinic website if you give one, and whether you want marketing emails. If you answered the self-check, we also receive your answers, your score and the suggested starting service." },
       { text: "Booking and contact forms: your name, email, phone or WhatsApp number, clinic, website, booking software, the treatment you choose and anything you write to us. For a call, also the time and timezone." },
       { text: "Your internet address is held briefly in memory when you send a form, to limit repeated submissions. It is not saved with your request." },
-      { text: "The opening hours you choose at the top of the home page stay in your browser." },
+      { text: "The opening hours you choose at the top of the home page, and the numbers you type into the cost calculator, stay in your browser." },
       { text: "Please do not send patient names or health details through these forms. We do not need them." },
     ],
   },

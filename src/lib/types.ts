@@ -19,6 +19,8 @@ export type AuditInput = {
   website: string;
   marketing: "yes" | "no";
   startWith: string;
+  checkScore: string;
+  checkAnswers: string;
 };
 
 export type BookingInput = CommonInput & {
@@ -41,6 +43,7 @@ export type BookingSummary = {
   name: string;
   startIso: string;
   endIso: string;
+  emailed: boolean;
 };
 
 export type ActionState =

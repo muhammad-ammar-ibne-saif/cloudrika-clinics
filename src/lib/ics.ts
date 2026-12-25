@@ -9,7 +9,7 @@ export const calendarHref = ({ ref, startIso, endIso }: BookingSummary): string 
     "PRODID:-//Cloudrika//Booking//EN",
     "BEGIN:VEVENT",
     `UID:${ref}@cloudrika.com`,
-    `DTSTAMP:${stamp(startIso)}`,
+    `DTSTAMP:${stamp(new Date().toISOString())}`,
     `DTSTART:${stamp(startIso)}`,
     `DTEND:${stamp(endIso)}`,
     "SUMMARY:Free clinic audit call with Cloudrika",

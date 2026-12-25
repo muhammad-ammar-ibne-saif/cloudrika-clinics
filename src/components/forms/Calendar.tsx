@@ -32,10 +32,10 @@ export default function Calendar({
   onSelect,
 }: Props) {
   const stepClass =
-    "flex h-11 w-11 items-center justify-center rounded-full border border-shade bg-white transition hover:border-ink disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-shade";
+    "flex h-11 w-11 items-center justify-center rounded-full border border-shade bg-white transition hover:border-curing disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-shade";
 
   return (
-    <div className="rounded-[1.75rem] bg-white p-4 sm:p-6">
+    <div className="rounded-3xl border-2 border-sky-deep bg-white p-4 sm:p-6">
       <div className="mb-4 flex items-center justify-between">
         <p aria-live="polite" className="text-lg font-semibold">
           {monthLabel(month)}
@@ -63,9 +63,9 @@ export default function Calendar({
           const isToday = cell.key === today;
           const open = count > 0;
           const state = isSelected
-            ? "animate-pop bg-ink text-white"
+            ? "animate-pop bg-curing text-white"
             : open
-              ? "bg-porcelain hover:bg-ink hover:text-white"
+              ? "bg-porcelain hover:bg-curing hover:text-white"
               : "text-ink/30";
           const ring = isToday && !isSelected ? "ring-2 ring-inset ring-curing" : "";
           const dotTone = isSelected ? "bg-white" : count <= FEW_LEFT ? "bg-gingiva-deep" : "bg-curing";

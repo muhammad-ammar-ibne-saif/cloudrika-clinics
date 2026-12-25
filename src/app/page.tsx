@@ -1,60 +1,51 @@
-import Audit from "@/components/sections/Audit";
-import Dawn from "@/components/sections/Dawn";
-import Faq from "@/components/sections/Faq";
+import dynamic from "next/dynamic";
 import Hero from "@/components/sections/Hero";
-import HowItWorks from "@/components/sections/HowItWorks";
-import Offers from "@/components/sections/Offers";
-import Pilot from "@/components/sections/Pilot";
-import SelfCheck from "@/components/sections/SelfCheck";
-import Software from "@/components/sections/Software";
-import { faqs, offers } from "@/lib/content";
+import Treatments from "@/components/sections/Treatments";
+import JsonLd from "@/components/ui/JsonLd";
+import { offers } from "@/lib/content";
 import { site } from "@/lib/site";
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "ProfessionalService",
-      name: site.name,
-      legalName: site.legalName,
-      url: site.url,
-      email: site.email,
-      description: site.description,
-      areaServed: ["United Arab Emirates", "United Kingdom"],
-    },
-    ...offers.map((offer) => ({
-      "@type": "Service",
-      name: offer.name,
-      description: offer.summary,
-      audience: { "@type": "BusinessAudience", name: "Dental and aesthetic clinics" },
-      areaServed: ["United Arab Emirates", "United Kingdom"],
-      provider: { "@type": "ProfessionalService", name: site.name, url: site.url },
-    })),
-    {
-      "@type": "FAQPage",
-      mainEntity: faqs.map((faq) => ({
-        "@type": "Question",
-        name: faq.question,
-        acceptedAnswer: { "@type": "Answer", text: faq.answer },
-      })),
-    },
-  ],
-};
+const ClosedHours = dynamic(() => import("@/components/sections/ClosedHours"));
+const Story = dynamic(() => import("@/components/sections/Story"));
+const Services = dynamic(() => import("@/components/sections/Services"));
+const SelfCheck = dynamic(() => import("@/components/sections/SelfCheck"));
+const PilotTeaser = dynamic(() => import("@/components/sections/PilotTeaser"));
+const Faq = dynamic(() => import("@/components/sections/Faq"));
+const Audit = dynamic(() => import("@/components/sections/Audit"));
+
+const areaServed = ["United Arab Emirates", "United Kingdom"];
+
+const graph = [
+  {
+    "@type": "ProfessionalService",
+    name: site.name,
+    legalName: site.legalName,
+    url: site.url,
+    email: site.email,
+    description: site.description,
+    areaServed,
+  },
+  ...offers.map((offer) => ({
+    "@type": "Service",
+    name: offer.name,
+    description: offer.summary,
+    url: `${site.url}${offer.href}`,
+    areaServed,
+    provider: { "@type": "ProfessionalService", name: site.name, url: site.url },
+  })),
+];
 
 export default function HomePage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd graph={graph} />
       <Hero />
+      <Treatments />
+      <ClosedHours />
+      <Story />
+      <Services />
       <SelfCheck />
-      <Dawn />
-      <Offers />
-      <Software />
-      <HowItWorks />
-      <Pilot />
+      <PilotTeaser />
       <Faq />
       <Audit />
     </>

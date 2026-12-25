@@ -13,7 +13,7 @@ export default function SubmitButton({ children, pendingLabel, disabled = false 
     <button
       type="submit"
       disabled={pending || disabled}
-      className={`inline-flex h-14 w-full items-center justify-center gap-3 rounded-full bg-curing px-8 text-base font-semibold text-white transition duration-200 hover:bg-curing-deep active:scale-[0.99] disabled:cursor-not-allowed ${pending ? "" : "disabled:bg-ink/25"}`}
+      className={`inline-flex h-14 w-full items-center justify-center gap-3 rounded-full bg-curing px-8 text-base font-semibold text-white shadow-[0_4px_0_#1B37B8] transition duration-150 hover:bg-[#4468FF] active:translate-y-[3px] active:shadow-none disabled:cursor-not-allowed ${pending ? "" : "disabled:bg-curing-light disabled:text-ink disabled:shadow-none"}`}
     >
       {pending ? (
         <>

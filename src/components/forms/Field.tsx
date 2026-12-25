@@ -1,6 +1,6 @@
 import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "react";
 
-const control =
+export const control =
   "w-full rounded-xl border bg-white px-4 text-base text-ink outline-none transition placeholder:text-ink/40 focus:border-curing focus:ring-4 focus:ring-curing/15";
 
 const tone = (error?: string): string => (error ? "border-gingiva-deep" : "border-mute/80");
@@ -81,7 +81,7 @@ export function ChipGroup({ legend, name, options, defaultValue, error }: ChipPr
               defaultChecked={defaultValue === option}
               className="peer sr-only"
             />
-            <span className="block rounded-full border border-shade bg-white px-4 py-3 text-sm transition hover:border-ink peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-curing">
+            <span className="block rounded-full border border-shade bg-white px-4 py-3 text-sm transition hover:border-curing peer-checked:border-curing peer-checked:bg-curing peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-curing">
               {option}
             </span>
           </label>

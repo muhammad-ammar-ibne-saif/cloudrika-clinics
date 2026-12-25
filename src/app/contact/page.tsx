@@ -38,7 +38,7 @@ export default function ContactPage() {
           ) : null}
           <li className="flex items-center gap-3 text-mute">
             <Icon name="clock" className="text-curing" />
-            Serving {site.markets}
+            For clinics in {site.markets}
           </li>
         </ul>
       </div>
