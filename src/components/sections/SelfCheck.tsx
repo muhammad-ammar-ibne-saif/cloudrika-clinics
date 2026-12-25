@@ -17,6 +17,11 @@ export default function SelfCheck() {
   const leaks = checks.filter((check) => answers[check.id] && answers[check.id] !== "Yes");
   const first = offers.find((offer) => leaks.some((leak) => leak.fix === offer.id));
   const start = first ?? offers[offers.length - 1];
+  const areas = [...new Set(checks.map((check) => check.area))].map((area) => {
+    const inArea = checks.filter((check) => check.area === area);
+    const inPlace = inArea.filter((check) => answers[check.id] === "Yes").length;
+    return { area, inPlace, total: inArea.length };
+  });
 
   return (
     <section id="check" className="on-ink scroll-mt-16 border-t border-white/20 bg-ink py-16 text-white sm:py-24">
@@ -59,18 +64,39 @@ export default function SelfCheck() {
                 <h3 className="text-item font-semibold">
                   {first ? `Start here: ${start.name}.` : "No clear leak in your answers."}
                 </h3>
+                <dl className="mt-5 text-base">
+                  {areas.map(({ area, inPlace, total }) => (
+                    <div key={area} className="flex items-center justify-between gap-4 border-t border-ink/20 py-2.5">
+                      <dt>{area}</dt>
+                      <dd className="flex items-center gap-3 font-medium tabular-nums">
+                        {inPlace} of {total} in place
+                        <span aria-hidden="true" className="flex w-9 justify-end gap-1">
+                          {Array.from({ length: total }, (_, index) => (
+                            <span
+                              key={index}
+                              className={`h-4 w-4 rounded-sm border border-ink ${index < inPlace ? "bg-ink" : ""}`}
+                            />
+                          ))}
+                        </span>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
                 {first ? (
-                  <ul className="mt-4 flex flex-col gap-2 text-base leading-relaxed">
-                    {leaks.map((leak) => (
-                      <li key={leak.id} className="border-l-2 border-ink pl-3">
-                        {leak.leak}
-                      </li>
-                    ))}
-                  </ul>
+                  <>
+                    <p className="mt-5 text-base font-semibold">
+                      {leaks.length === 1 ? "Fix this first, with or without us" : "Fix these first, with or without us"}
+                    </p>
+                    <ol className="mt-2 list-decimal space-y-2 pl-5 text-base leading-relaxed">
+                      {leaks.slice(0, 3).map((leak) => (
+                        <li key={leak.id}>{leak.action}</li>
+                      ))}
+                    </ol>
+                  </>
                 ) : null}
                 <p className="mt-4 text-base leading-relaxed text-mute">
                   {first
-                    ? start.summary
+                    ? "The free audit checks these on your real website and listing, and finds what five questions cannot."
                     : "If your diary still has room, patient growth is the step to look at. The audit checks the parts you cannot see from inside."}
                 </p>
                 <ButtonLink href="/#audit" className="mt-6 w-full sm:w-auto">

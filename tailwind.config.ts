@@ -6,6 +6,7 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ["var(--font-body)", "system-ui", "sans-serif"],
+        logo: ["var(--font-logo)", "var(--font-display)", "sans-serif"],
         display: ["var(--font-display)", "system-ui", "sans-serif"],
       },
       fontSize: {
@@ -39,6 +40,17 @@ const config: Config = {
           "60%": { transform: "scale(1.07)" },
           "100%": { transform: "scale(1)" },
         },
+        orbit: {
+          "100%": { transform: "rotate(360deg)" },
+        },
+        breathe: {
+          "0%, 100%": { transform: "scale(1)" },
+          "50%": { transform: "scale(0.78)" },
+        },
+        typing: {
+          "0%, 85%": { opacity: "1" },
+          "100%": { opacity: "0", visibility: "hidden" },
+        },
         arrive: {
           "0%": { opacity: "0", transform: "translateX(24px)" },
           "100%": { opacity: "1", transform: "none" },
@@ -54,6 +66,10 @@ const config: Config = {
         },
       },
       animation: {
+        orbit: "orbit 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite",
+        "orbit-once": "orbit 0.9s cubic-bezier(0.65, 0, 0.35, 1) both",
+        breathe: "breathe 1.6s ease-in-out infinite",
+        typing: "typing 1.1s linear both",
         arrive: "arrive 0.6s cubic-bezier(0.16, 1, 0.3, 1) both",
         sweep: "sweep 4s linear both",
         bubble: "bubble 0.55s cubic-bezier(0.22, 1, 0.36, 1) both",

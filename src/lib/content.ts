@@ -21,37 +21,42 @@ export const treatmentOptions: readonly string[] = [
 
 export type OfferId = "site" | "reception" | "growth";
 
-export type Check = { id: string; question: string; leak: string; fix: OfferId };
+export type Check = { id: string; question: string; area: string; action: string; fix: OfferId };
 
 export const checks: readonly Check[] = [
   {
     id: "book",
     question: "Can a patient book a consultation from your website on their phone?",
-    leak: "Patients on a phone have no clear way to book.",
+    area: "Website",
+    action: "Put a booking button on every page, then test it on your own phone.",
     fix: "site",
   },
   {
     id: "pages",
     question: "Does each of your main treatments have its own page?",
-    leak: "Someone looking for one treatment has to hunt for it.",
+    area: "Website",
+    action: "Give each main treatment its own page that opens with the question patients ask first.",
     fix: "site",
   },
   {
     id: "evening",
     question: "Does a message sent after closing get a useful answer that evening?",
-    leak: "Evening messages wait until the next day.",
+    area: "Replies after closing",
+    action: "Set an evening reply that says when you will answer and links to booking.",
     fix: "reception",
   },
   {
     id: "quiet",
     question: "Does someone follow up when a patient goes quiet or misses a visit?",
-    leak: "Patients who go quiet are not contacted again.",
+    area: "Follow-up",
+    action: "Choose one person to contact missed and quiet patients every week.",
     fix: "reception",
   },
   {
     id: "found",
     question: "Does your clinic show up when you search for your main treatment in your area?",
-    leak: "People searching for your main treatment may not see you.",
+    area: "Local search",
+    action: "Complete your Google Business profile and list your main treatments on it.",
     fix: "growth",
   },
 ];
@@ -112,6 +117,37 @@ export const offers: readonly Offer[] = [
     ],
   },
 ];
+
+export type DemoQuestion = { id: string; ask: string; reply: string; handover: boolean };
+
+export const demoQuestions: readonly DemoQuestion[] = [
+  {
+    id: "implant",
+    ask: "How much does an implant cost?",
+    reply: "The price depends on your scan, so Dr. Rana offers a free consultation first. There are two free times on Thursday. Which suits you?",
+    handover: false,
+  },
+  {
+    id: "aligners",
+    ask: "Can I get aligners?",
+    reply: "Dr. Rana can check that at a free consultation. There are two free times on Thursday. Which suits you?",
+    handover: false,
+  },
+  {
+    id: "painkillers",
+    ask: "Can I take painkillers before my visit?",
+    reply: "That is a question for the clinical team, so I have passed it to them with this conversation. They will reply when the clinic opens.",
+    handover: true,
+  },
+];
+
+export const demoDay = [
+  { time: "9:00 am", free: false },
+  { time: "10:30 am", free: true },
+  { time: "11:30 am", free: false },
+  { time: "2:00 pm", free: true },
+  { time: "3:30 pm", free: false },
+] as const;
 
 export type HowStep = {
   time: string;
@@ -260,6 +296,11 @@ export const faqs: readonly Faq[] = [
     question: "Do you build in Arabic?",
     answer:
       "Yes. Websites and the assistant work in English and Arabic, with right-to-left layouts built properly rather than mirrored afterwards.",
+  },
+  {
+    question: "How is pricing set?",
+    answer:
+      "The audit is free. A booking website is a fixed scope, so you get one written quote. The AI front desk has a setup fee and then a monthly fee. Patient growth is monthly with a three month minimum, and ad spend is paid from your own accounts. We quote after the audit, once we know your treatments, languages and booking software, and nothing starts until you agree in writing.",
   },
   {
     question: "What do you need from us to start?",

@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Alexandria, IBM_Plex_Sans } from "next/font/google";
+import { Alexandria, IBM_Plex_Sans, Unbounded } from "next/font/google";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import { site } from "@/lib/site";
 import "./globals.css";
 
 const display = Alexandria({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+
+const logo = Unbounded({ subsets: ["latin"], weight: "600", variable: "--font-logo", display: "swap" });
 
 const body = IBM_Plex_Sans({
   subsets: ["latin"],
@@ -29,6 +31,7 @@ export const metadata: Metadata = {
     description: site.description,
     url: site.url,
   },
+  twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
 };
 
@@ -40,7 +43,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${logo.variable}`}>
       <body>
         <a
           href="#content"

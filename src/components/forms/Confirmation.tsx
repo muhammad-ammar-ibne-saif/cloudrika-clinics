@@ -1,4 +1,6 @@
 import ButtonLink from "@/components/ui/ButtonLink";
+import StatusPanel from "@/components/ui/StatusPanel";
+import SuccessMark from "@/components/ui/SuccessMark";
 import { calendarHref } from "@/lib/ics";
 import type { BookingSummary } from "@/lib/types";
 
@@ -6,22 +8,8 @@ type Props = { booking: BookingSummary; when: string };
 
 export default function Confirmation({ booking, when }: Props) {
   return (
-    <div role="status" className="mx-auto max-w-xl rounded-[2rem] bg-white p-8 text-center sm:p-12">
-      <svg viewBox="0 0 48 48" className="mx-auto h-16 w-16 animate-pop" aria-hidden="true">
-        <circle cx="24" cy="24" r="22" className="fill-curing" />
-        <path
-          d="M14 25l7 7 13-15"
-          fill="none"
-          stroke="white"
-          strokeWidth="4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          pathLength={1}
-          strokeDasharray={1}
-          className="animate-tick"
-          style={{ animationDelay: "250ms" }}
-        />
-      </svg>
+    <StatusPanel className="mx-auto max-w-xl rounded-[2rem] bg-white p-8 text-center sm:p-12">
+      <SuccessMark booked className="mx-auto" />
       <h2 className="mt-6 text-3xl font-semibold tracking-tight">You are booked, {booking.name}.</h2>
       <p className="mt-3 text-lg font-medium">{when}</p>
       <p className="mt-3 text-base leading-relaxed text-mute">
@@ -39,6 +27,6 @@ export default function Confirmation({ booking, when }: Props) {
           Back to the home page
         </ButtonLink>
       </div>
-    </div>
+    </StatusPanel>
   );
 }

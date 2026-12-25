@@ -3,6 +3,8 @@
 import { useActionState } from "react";
 import { submitAudit } from "@/app/actions";
 import ButtonLink from "@/components/ui/ButtonLink";
+import StatusPanel from "@/components/ui/StatusPanel";
+import SuccessMark from "@/components/ui/SuccessMark";
 import { AUDIT_FORM_ID } from "@/lib/content";
 import { initialState } from "@/lib/types";
 import { Field, TextInput } from "./Field";
@@ -16,7 +18,8 @@ export default function AuditForm() {
 
   if (state.status === "success") {
     return (
-      <div role="status" className="animate-rise self-start rounded-md bg-white p-6 sm:p-10">
+      <StatusPanel className="animate-rise self-start rounded-md bg-white p-6 sm:p-10">
+        <SuccessMark className="mb-5" />
         <h3 className="text-item font-semibold">We have your request.</h3>
         <p className="mt-3 text-lg leading-relaxed text-mute">
           We will reply by email within one working day. Your reference is {state.ref}.
@@ -27,7 +30,7 @@ export default function AuditForm() {
         <ButtonLink href="/book" className="mt-5 w-full sm:w-auto">
           Choose a call time
         </ButtonLink>
-      </div>
+      </StatusPanel>
     );
   }
 

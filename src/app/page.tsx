@@ -7,7 +7,7 @@ import Offers from "@/components/sections/Offers";
 import Pilot from "@/components/sections/Pilot";
 import SelfCheck from "@/components/sections/SelfCheck";
 import Software from "@/components/sections/Software";
-import { faqs } from "@/lib/content";
+import { faqs, offers } from "@/lib/content";
 import { site } from "@/lib/site";
 
 const jsonLd = {
@@ -22,6 +22,14 @@ const jsonLd = {
       description: site.description,
       areaServed: ["United Arab Emirates", "United Kingdom"],
     },
+    ...offers.map((offer) => ({
+      "@type": "Service",
+      name: offer.name,
+      description: offer.summary,
+      audience: { "@type": "BusinessAudience", name: "Dental and aesthetic clinics" },
+      areaServed: ["United Arab Emirates", "United Kingdom"],
+      provider: { "@type": "ProfessionalService", name: site.name, url: site.url },
+    })),
     {
       "@type": "FAQPage",
       mainEntity: faqs.map((faq) => ({

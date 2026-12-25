@@ -1,3 +1,4 @@
+import LogoMark from "@/components/ui/LogoMark";
 import { diaryHours, diaryPosition, enquiries, hourLabel, isClosed, timeLabel, type Hours } from "@/lib/hours";
 
 const SWEEP_MS = 4000;
@@ -26,6 +27,9 @@ export default function DiaryColumn({ hours }: { hours: Hours }) {
         </ol>
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 animate-sweep motion-reduce:hidden">
           <div className="h-0.5 bg-curing-light" />
+          <span className="absolute left-[4.25rem] top-0 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-ink ring-2 ring-curing-light">
+            <LogoMark size={24} tone="onDark" motion="loading" />
+          </span>
         </div>
         <ol aria-label="Sample messages" className="absolute inset-y-0 left-24 right-5 xl:right-10">
           {enquiries.map((enquiry) => {

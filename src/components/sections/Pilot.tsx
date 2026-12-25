@@ -50,7 +50,7 @@ export default function Pilot() {
             </div>
           </div>
           <ButtonLink href="/#audit" className="mt-8">
-            Start with a free audit
+            Get a free audit
           </ButtonLink>
         </div>
         <ol className="self-start rounded-md bg-white p-5 sm:p-8">

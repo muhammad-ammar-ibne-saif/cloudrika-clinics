@@ -24,7 +24,7 @@ export default function Footer() {
             ))}
             <li>
               <Link href="/book" className="text-base transition hover:text-curing-light">
-                Pick a time for an audit call
+                Book your audit call
               </Link>
             </li>
           </ul>

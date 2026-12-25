@@ -2,6 +2,8 @@
 
 import { useActionState } from "react";
 import { submitContact } from "@/app/actions";
+import StatusPanel from "@/components/ui/StatusPanel";
+import SuccessMark from "@/components/ui/SuccessMark";
 import { treatmentOptions } from "@/lib/content";
 import { initialState } from "@/lib/types";
 import { ChipGroup, Field, TextArea, TextInput } from "./Field";
@@ -15,12 +17,13 @@ export default function ContactForm() {
 
   if (state.status === "success") {
     return (
-      <div role="status" className="animate-rise rounded-[2rem] bg-white p-8 sm:p-10">
+      <StatusPanel className="animate-rise rounded-[2rem] bg-white p-8 sm:p-10">
+        <SuccessMark className="mb-5" />
         <h2 className="text-3xl font-semibold tracking-tight">Message received.</h2>
         <p className="mt-3 text-lg leading-relaxed text-mute">
           We will reply within one working day. Your reference is {state.ref}.
         </p>
-      </div>
+      </StatusPanel>
     );
   }
 
