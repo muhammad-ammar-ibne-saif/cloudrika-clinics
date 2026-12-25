@@ -5,13 +5,15 @@ import { headers } from "next/headers";
 import { notify } from "@/lib/notify";
 import { allow } from "@/lib/rateLimit";
 import { SLOT_MS, openSlotIndexes } from "@/lib/slots";
-import { store } from "@/lib/store";
-import type { ActionState, FieldErrors } from "@/lib/types";
-import { parseBooking, parseContact } from "@/lib/validation";
+import { site } from "@/lib/site";
+import { canReceive, store } from "@/lib/store";
+import type { ActionState, FieldErrors, LeadRecord } from "@/lib/types";
+import { parseAudit, parseBooking, parseContact } from "@/lib/validation";
 
 const WINDOW_MS = 10 * 60_000;
 const ATTEMPTS = 6;
 const SLOT_TAKEN = "That time is no longer available. Pick another time.";
+const NOT_SAVED = `We could not save your request, so it has not reached us. Try again in a minute or email ${site.email}.`;
 
 const echo = (form: FormData): Record<string, string> => {
   const values: Record<string, string> = {};
@@ -35,43 +37,84 @@ const isBot = (form: FormData): boolean => {
   return typeof trap === "string" && trap.length > 0;
 };
 
-const isLimited = (scope: string): boolean => {
-  const ip = headers().get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
+const isLimited = async (scope: string): Promise<boolean> => {
+  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
   return !allow(`${scope}:${ip}`, ATTEMPTS, WINDOW_MS);
 };
 
 const decoy: ActionState = { status: "success", message: "Received.", ref: "OK" };
 
+const receiveLead = async (lead: LeadRecord): Promise<boolean> => {
+  if (!canReceive()) {
+    console.error("lead refused: set MONGODB_URI or LEAD_WEBHOOK_URL");
+    return false;
+  }
+
+  const [saved, delivered] = await Promise.all([
+    store.saveLead(lead).then(
+      () => true,
+      (error) => {
+        console.error("lead not saved", error);
+        return false;
+      },
+    ),
+    notify({ type: lead.kind, ref: lead.ref, ...lead.data }),
+  ]);
+  const kept = saved && (store.durable || process.env.NODE_ENV !== "production");
+  return kept || delivered;
+};
+
 export async function submitContact(_previous: ActionState, form: FormData): Promise<ActionState> {
   if (isBot(form)) return decoy;
-  if (isLimited("contact")) return failure("Too many attempts. Wait a few minutes and try again.", {}, form);
+  if (await isLimited("contact")) return failure("Too many attempts. Wait a few minutes and try again.", {}, form);
 
   const parsed = parseContact(form);
   if (!parsed.ok) return failure("Check the highlighted fields and try again.", parsed.errors, form);
 
   const ref = reference();
-  await store.saveLead({ ref, receivedAt: new Date().toISOString(), data: parsed.data });
-  await notify({ type: "contact", ref, ...parsed.data });
+  const received = await receiveLead({ kind: "contact", ref, receivedAt: new Date().toISOString(), data: parsed.data });
+  if (!received) return failure(NOT_SAVED, {}, form);
 
   return { status: "success", message: "Message received.", ref };
 }
 
+export async function submitAudit(_previous: ActionState, form: FormData): Promise<ActionState> {
+  if (isBot(form)) return decoy;
+  if (await isLimited("audit")) return failure("Too many attempts. Wait a few minutes and try again.", {}, form);
+
+  const parsed = parseAudit(form);
+  if (!parsed.ok) return failure("Check the highlighted fields and try again.", parsed.errors, form);
+
+  const ref = reference();
+  const received = await receiveLead({ kind: "audit", ref, receivedAt: new Date().toISOString(), data: parsed.data });
+  if (!received) return failure(NOT_SAVED, {}, form);
+
+  return { status: "success", message: "Audit requested.", ref };
+}
+
 export async function submitBooking(_previous: ActionState, form: FormData): Promise<ActionState> {
   if (isBot(form)) return decoy;
-  if (isLimited("booking")) return failure("Too many attempts. Wait a few minutes and try again.", {}, form);
+  if (await isLimited("booking")) return failure("Too many attempts. Wait a few minutes and try again.", {}, form);
 
   const parsed = parseBooking(form);
   if (!parsed.ok) return failure("Check the highlighted fields and try again.", parsed.errors, form);
 
-  const { data } = parsed;
-  const taken = await store.takenSlots();
-  if (!openSlotIndexes(new Date(), taken).includes(data.slot)) {
-    return failure(SLOT_TAKEN, { slot: SLOT_TAKEN }, form, data.slot);
+  if (!canReceive()) {
+    console.error("booking refused: set MONGODB_URI or LEAD_WEBHOOK_URL");
+    return failure(NOT_SAVED, {}, form);
   }
 
+  const { data } = parsed;
   const ref = reference();
-  const reserved = await store.reserve({ ...data, ref, receivedAt: new Date().toISOString() });
-  if (!reserved) return failure(SLOT_TAKEN, { slot: SLOT_TAKEN }, form, data.slot);
+  try {
+    const taken = await store.takenSlots();
+    const open = openSlotIndexes(new Date(), taken).includes(data.slot);
+    const reserved = open && (await store.reserve({ ...data, ref, receivedAt: new Date().toISOString() }));
+    if (!reserved) return failure(SLOT_TAKEN, { slot: SLOT_TAKEN }, form, data.slot);
+  } catch (error) {
+    console.error("booking not saved", error);
+    return failure(NOT_SAVED, {}, form);
+  }
 
   const start = new Date(data.slot * SLOT_MS);
   const startIso = start.toISOString();

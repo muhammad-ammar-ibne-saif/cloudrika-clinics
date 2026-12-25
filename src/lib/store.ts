@@ -1,6 +1,8 @@
+import { createMongoStore } from "./mongoStore";
 import type { BookingRecord, LeadRecord } from "./types";
 
 export interface Store {
+  readonly durable: boolean;
   takenSlots(): Promise<ReadonlySet<number>>;
   reserve(booking: BookingRecord): Promise<boolean>;
   saveLead(lead: LeadRecord): Promise<void>;
@@ -17,6 +19,7 @@ const memory = (): Memory => {
 };
 
 const memoryStore: Store = {
+  durable: false,
   async takenSlots() {
     return new Set(memory().bookings.keys());
   },
@@ -33,4 +36,9 @@ const memoryStore: Store = {
   },
 };
 
-export const store: Store = memoryStore;
+const uri = process.env.MONGODB_URI;
+
+export const store: Store = uri ? createMongoStore(uri) : memoryStore;
+
+export const canReceive = (): boolean =>
+  store.durable || Boolean(process.env.LEAD_WEBHOOK_URL) || process.env.NODE_ENV !== "production";

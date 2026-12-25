@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import BookingFlow from "@/components/forms/BookingFlow";
 import Container from "@/components/ui/Container";
 import { openSlotIndexes } from "@/lib/slots";
+import { site } from "@/lib/site";
 import { store } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -14,8 +15,11 @@ export const metadata: Metadata = {
 
 export default async function BookPage() {
   const now = Date.now();
-  const taken = await store.takenSlots();
-  const slots = openSlotIndexes(new Date(now), taken);
+  const taken = await store.takenSlots().catch((error) => {
+    console.error("booking times unavailable", error);
+    return null;
+  });
+  const slots = taken ? openSlotIndexes(new Date(now), taken) : null;
 
   return (
     <Container className="pb-24 pt-12 sm:pt-16">
@@ -27,7 +31,17 @@ export default async function BookPage() {
         time is spent on what to fix.
       </p>
       <div className="mt-12">
-        <BookingFlow slots={slots} now={now} />
+        {slots ? (
+          <BookingFlow slots={slots} now={now} />
+        ) : (
+          <p role="alert" className="max-w-xl rounded-md border border-gingiva-deep bg-white px-4 py-3 text-base">
+            We cannot load the open times right now. Try again in a minute, or email{" "}
+            <a href={`mailto:${site.email}`} className="underline underline-offset-4">
+              {site.email}
+            </a>{" "}
+            to arrange your call.
+          </p>
+        )}
       </div>
     </Container>
   );

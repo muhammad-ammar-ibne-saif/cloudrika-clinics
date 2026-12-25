@@ -1,7 +1,9 @@
+export const AUDIT_FORM_ID = "audit-form";
+
 export const navLinks = [
+  { label: "Find your leak", href: "/#check" },
   { label: "Services", href: "/#services" },
   { label: "How it works", href: "/#how" },
-  { label: "Treatments", href: "/#treatments" },
   { label: "Pilot", href: "/#pilot" },
   { label: "Contact", href: "/contact" },
 ] as const;
@@ -17,43 +19,45 @@ export const treatmentOptions: readonly string[] = [
   "Something else",
 ];
 
-export type Stage = { title: string; leak: string; fix: string };
+export type OfferId = "site" | "reception" | "growth";
 
-export const stages: readonly Stage[] = [
+export type Check = { id: string; question: string; leak: string; fix: OfferId };
+
+export const checks: readonly Check[] = [
   {
-    title: "A patient searches",
-    leak: "Your clinic does not appear for the treatment they typed, or the ad speaks to everyone and convinces no one.",
-    fix: "Local search pages and ad campaigns built around one treatment at a time.",
+    id: "book",
+    question: "Can a patient book a consultation from your website on their phone?",
+    leak: "Patients on a phone have no clear way to book.",
+    fix: "site",
   },
   {
-    title: "They open your website",
-    leak: "The page is slow on a phone, buries treatments and has no obvious next step.",
-    fix: "A booking-first website with a page for every treatment, in English and Arabic.",
+    id: "pages",
+    question: "Does each of your main treatments have its own page?",
+    leak: "Someone looking for one treatment has to hunt for it.",
+    fix: "site",
   },
   {
-    title: "They send an enquiry",
-    leak: "The form lands in a shared inbox, or the WhatsApp and Instagram messages go unwatched after hours.",
-    fix: "One-tap WhatsApp on every page, forms that reach your team, and one assistant watching every channel.",
+    id: "evening",
+    question: "Does a message sent after closing get a useful answer that evening?",
+    leak: "Evening messages wait until the next day.",
+    fix: "reception",
   },
   {
-    title: "They wait for a reply",
-    leak: "The answer arrives the next morning, after they have messaged three other clinics.",
-    fix: "An assistant that replies in seconds on WhatsApp, Instagram and your website, using only information your clinic approves.",
+    id: "quiet",
+    question: "Does someone follow up when a patient goes quiet or misses a visit?",
+    leak: "Patients who go quiet are not contacted again.",
+    fix: "reception",
   },
   {
-    title: "They book a consultation",
-    leak: "Times go back and forth, then the conversation goes quiet.",
-    fix: "The assistant checks availability in your own booking software and confirms the slot in the same chat.",
-  },
-  {
-    title: "They attend and decide",
-    leak: "No reminder, no follow-up after the visit and no record of why people said no.",
-    fix: "Reminders, no-show recovery and a follow-up after every consultation, so fewer patients drift away.",
+    id: "found",
+    question: "Does your clinic show up when you search for your main treatment in your area?",
+    leak: "People searching for your main treatment may not see you.",
+    fix: "growth",
   },
 ];
 
 export type Offer = {
-  id: string;
+  id: OfferId;
   name: string;
   summary: string;
   audience: string;
@@ -115,6 +119,8 @@ export type HowStep = {
   title: string;
   patient: string;
   behind: string;
+  night: boolean;
+  booked?: string;
 };
 
 export const howSteps: readonly HowStep[] = [
@@ -124,6 +130,7 @@ export const howSteps: readonly HowStep[] = [
     title: "A patient writes after the clinic has closed",
     patient: "Sara messages your Instagram: “How much does an implant cost?”",
     behind: "The message reaches the assistant within a second, through Instagram’s official messaging connection.",
+    night: true,
   },
   {
     time: "11:40 pm",
@@ -133,6 +140,7 @@ export const howSteps: readonly HowStep[] = [
       "“The price depends on your scan, so Dr. Rana offers a free consultation first. Is the missing tooth at the front or the back?”",
     behind:
       "The assistant reads the treatment and price information your clinic approved and answers only from it. Nothing is guessed.",
+    night: true,
   },
   {
     time: "11:43 pm",
@@ -140,6 +148,7 @@ export const howSteps: readonly HowStep[] = [
     title: "It finds a time that works",
     patient: "She picks Thursday at 10:30 am from the times offered.",
     behind: "The assistant checks real availability in your booking software, so it never offers a slot that is taken.",
+    night: true,
   },
   {
     time: "11:44 pm",
@@ -148,6 +157,8 @@ export const howSteps: readonly HowStep[] = [
     patient: "She shares her WhatsApp number and receives a confirmation.",
     behind:
       "The appointment is written into the software your team already uses. Reception sees it in the morning like any other booking.",
+    night: true,
+    booked: "Booked, Thursday 10:30 am",
   },
   {
     time: "Wed, 5:00 pm",
@@ -156,6 +167,7 @@ export const howSteps: readonly HowStep[] = [
     patient: "“Your appointment with Dr. Rana is tomorrow at 10:30 am. Can you still make it?”",
     behind:
       "Reminders use WhatsApp message templates approved in advance. If she does not attend, the assistant follows up the next day.",
+    night: false,
   },
   {
     time: "Any time",
@@ -164,6 +176,7 @@ export const howSteps: readonly HowStep[] = [
     patient: "Sara later asks whether she can take painkillers before the visit. She is told the team will reply.",
     behind:
       "The assistant never gives medical advice. It alerts your staff with the full conversation so they can answer and take over.",
+    night: false,
   },
 ];
 
@@ -191,59 +204,6 @@ export const softwareNotes: readonly Note[] = [
   {
     title: "Already have a chatbot in your software?",
     text: "Many systems include basic automations, and we are happy to build on them. We start by looking at what yours does and what it booked last month, then add what is usually missing: replies on WhatsApp and Instagram as well as your site, answers trained on your clinic’s own content, and a person who reads the conversations every week and improves them.",
-  },
-];
-
-export type Treatment = {
-  name: string;
-  group: string;
-  ask: string;
-  angle: string;
-  tint: string;
-};
-
-export const treatments: readonly Treatment[] = [
-  {
-    name: "Dental implants",
-    group: "Dental",
-    ask: "How much does an implant cost?",
-    angle: "Consultation-led campaigns that qualify budget and timing before the call.",
-    tint: "bg-[#FBFBF8]",
-  },
-  {
-    name: "Aligners",
-    group: "Dental",
-    ask: "Am I a candidate for Invisalign?",
-    angle: "A short smile quiz that ends in a booked scan appointment.",
-    tint: "bg-[#F4F1E8]",
-  },
-  {
-    name: "Veneers",
-    group: "Dental",
-    ask: "Can I see results before I commit?",
-    angle: "Galleries shown with patient consent where the rules allow, and a clear path to a consultation.",
-    tint: "bg-[#EDE7D6]",
-  },
-  {
-    name: "Skin laser",
-    group: "Aesthetic",
-    ask: "How many sessions will I need?",
-    angle: "Course-based offers with reminders that bring patients back for each session.",
-    tint: "bg-[#E5DCC3]",
-  },
-  {
-    name: "Injectables",
-    group: "Aesthetic",
-    ask: "Who will be treating me?",
-    angle: "Practitioner profiles and credentials up front, so trust is built before the booking.",
-    tint: "bg-[#DCD0B3]",
-  },
-  {
-    name: "Hair restoration",
-    group: "Aesthetic",
-    ask: "Am I too early or too late?",
-    angle: "Photo-led assessments over WhatsApp, reviewed by your clinic before any quote.",
-    tint: "bg-[#D2C4A2]",
   },
 ];
 
@@ -309,7 +269,7 @@ export const faqs: readonly Faq[] = [
   {
     question: "How soon will we see results?",
     answer:
-      "The assistant improves response and booking rates as soon as it is live, usually within two weeks. Paid campaigns start producing enquiries within weeks, and search takes months to build. We report on all three every month.",
+      "The assistant starts answering as soon as it is live, usually within two weeks. Paid campaigns need a few weeks of testing, and search takes months to build. We cannot promise a number of bookings, so we agree your starting figures first and measure against them. We report on all three every month.",
   },
   {
     question: "How do you handle advertising rules and patient data?",

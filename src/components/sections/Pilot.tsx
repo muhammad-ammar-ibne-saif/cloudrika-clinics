@@ -1,55 +1,86 @@
 import ButtonLink from "@/components/ui/ButtonLink";
 import Container from "@/components/ui/Container";
-import Icon from "@/components/ui/Icon";
-import Reveal from "@/components/ui/Reveal";
 import { pilotWeeks } from "@/lib/content";
 
-const asks = [
-  "Your permission to publish the results as a case study",
-  "One named contact who can approve answers and prices within a day",
+const DAYS = 7;
+
+const rows = [
+  ...pilotWeeks.map((week, index) => ({ ...week, first: index * DAYS + 1, count: DAYS })),
+  {
+    title: "Decide",
+    text: "Continue monthly, change the setup or stop.",
+    first: pilotWeeks.length * DAYS + 1,
+    count: 2,
+  },
+];
+
+const get = ["A reduced setup fee", "Priority support for the full 30 days", "One report with your numbers"];
+
+const ask = [
+  "Permission to publish the results as a case study",
+  "One named contact who can approve answers within a day",
 ];
 
 export default function Pilot() {
   return (
-    <section id="pilot" className="on-ink scroll-mt-16 bg-ink py-20 text-white sm:py-28">
-      <Container>
-        <Reveal>
-          <h2 className="max-w-3xl text-4xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-5xl">
-            Founding clinic pilot: 30 days, a small number of clinics.
-          </h2>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/75">
-            We are building our first case studies with clinics in Dubai, Abu Dhabi and the UK. You get a
-            reduced setup fee and priority support. We get measured results.
+    <section id="pilot" className="scroll-mt-16 py-16 sm:py-24">
+      <Container className="grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+        <div className="lg:sticky lg:top-24 lg:self-start">
+          <h2 className="text-section font-semibold">Try it for 30 days before you commit.</h2>
+          <p className="mt-4 max-w-lg text-lg leading-relaxed text-mute">
+            We are new and have no published case studies yet. The founding pilot is how we earn them, with a
+            small number of clinics in Dubai, Abu Dhabi and the UK.
           </p>
-        </Reveal>
-        <ol className="mt-14 grid gap-10 md:grid-cols-4 md:gap-6">
-          {pilotWeeks.map((week, index) => (
-            <li key={week.title}>
-              <Reveal variant="growx" delay={index * 150} className="h-0.5 bg-curing-light" />
-              <Reveal delay={index * 150 + 200}>
-                <p className="mt-5 text-sm font-semibold text-gingiva">Week {index + 1}</p>
-                <h3 className="mt-1 text-2xl font-semibold tracking-tight">{week.title}</h3>
-                <p className="mt-3 text-base leading-relaxed text-white/70">{week.text}</p>
-              </Reveal>
+          <div className="mt-8 grid gap-6 text-base leading-relaxed sm:grid-cols-2 lg:grid-cols-1">
+            <div>
+              <h3 className="text-lg font-semibold">What you get</h3>
+              <ul className="mt-2 list-disc pl-5 text-mute">
+                {get.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold">What we ask</h3>
+              <ul className="mt-2 list-disc pl-5 text-mute">
+                {ask.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <ButtonLink href="/#audit" className="mt-8">
+            Start with a free audit
+          </ButtonLink>
+        </div>
+        <ol className="self-start rounded-md bg-white p-5 sm:p-8">
+          {rows.map((row) => (
+            <li
+              key={row.title}
+              className="grid gap-3 border-t border-shade py-5 first:border-t-0 first:pt-0 last:pb-0 sm:grid-cols-[15.75rem_1fr] sm:gap-7"
+            >
+              <div>
+                <p className="sr-only">
+                  Days {row.first} to {row.first + row.count - 1}
+                </p>
+                <div aria-hidden="true" className="grid grid-cols-7 gap-1">
+                  {Array.from({ length: row.count }, (_, day) => (
+                    <span
+                      key={day}
+                      className="flex h-9 items-center justify-center rounded bg-porcelain text-sm tabular-nums"
+                    >
+                      {row.first + day}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold leading-snug">{row.title}</h3>
+                <p className="mt-1 text-base leading-relaxed text-mute">{row.text}</p>
+              </div>
             </li>
           ))}
         </ol>
-        <Reveal className="mt-16 grid gap-8 border-t border-white/15 pt-10 md:grid-cols-[1fr_auto] md:items-center">
-          <div>
-            <p className="text-lg font-semibold">What we ask in return</p>
-            <ul className="mt-3 flex flex-col gap-2.5">
-              {asks.map((ask) => (
-                <li key={ask} className="flex gap-3 text-base text-white/80">
-                  <Icon name="check" size={20} className="mt-0.5 shrink-0 text-gingiva" />
-                  {ask}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <ButtonLink href="/book" variant="light">
-            Apply for a pilot spot
-          </ButtonLink>
-        </Reveal>
       </Container>
     </section>
   );

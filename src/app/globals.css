@@ -12,6 +12,17 @@
     text-rendering: optimizeLegibility;
   }
 
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
   :focus-visible {
     outline: 2px solid #3358ff;
     outline-offset: 3px;
@@ -32,42 +43,7 @@
 }
 
 .on-ink :focus-visible {
-  outline-color: #f4a99a;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .reveal {
-    opacity: 0;
-    transform: translateY(14px);
-    transition:
-      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .reveal[data-in] {
-    opacity: 1;
-    transform: none;
-  }
-
-  .grow {
-    transform: scaleY(0);
-    transform-origin: top;
-    transition: transform 1.4s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-
-  .grow[data-in] {
-    transform: scaleY(1);
-  }
-
-  .growx {
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-
-  .growx[data-in] {
-    transform: scaleX(1);
-  }
+  outline-color: #a9baff;
 }
 
 @media (prefers-reduced-motion: reduce) {

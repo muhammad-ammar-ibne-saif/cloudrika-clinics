@@ -12,13 +12,27 @@ export type CommonInput = {
 
 export type ContactInput = CommonInput & { message: string };
 
+export type AuditInput = {
+  name: string;
+  email: string;
+  clinic: string;
+  website: string;
+  marketing: "yes" | "no";
+  startWith: string;
+};
+
 export type BookingInput = CommonInput & {
   slot: number;
   timezone: string;
   notes: string;
 };
 
-export type LeadRecord = { ref: string; receivedAt: string; data: ContactInput };
+export type LeadRecord = {
+  kind: "audit" | "contact";
+  ref: string;
+  receivedAt: string;
+  data: ContactInput | AuditInput;
+};
 
 export type BookingRecord = BookingInput & { ref: string; receivedAt: string };
 

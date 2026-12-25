@@ -17,14 +17,14 @@ export default function Footer() {
           <ul className="mt-4 flex flex-col gap-3">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="text-base transition hover:text-gingiva">
+                <Link href={link.href} className="text-base transition hover:text-curing-light">
                   {link.label}
                 </Link>
               </li>
             ))}
             <li>
-              <Link href="/book" className="text-base transition hover:text-gingiva">
-                Book a free audit
+              <Link href="/book" className="text-base transition hover:text-curing-light">
+                Pick a time for an audit call
               </Link>
             </li>
           </ul>
@@ -33,13 +33,13 @@ export default function Footer() {
           <h2 className="text-sm font-medium text-white/60">Talk to us</h2>
           <ul className="mt-4 flex flex-col gap-3 text-base">
             <li>
-              <a href={`mailto:${site.email}`} className="transition hover:text-gingiva">
+              <a href={`mailto:${site.email}`} className="transition hover:text-curing-light">
                 {site.email}
               </a>
             </li>
             {site.whatsappHref ? (
               <li>
-                <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="transition hover:text-gingiva">
+                <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="transition hover:text-curing-light">
                   WhatsApp us
                 </a>
               </li>
@@ -49,8 +49,13 @@ export default function Footer() {
         </div>
       </Container>
       <div className="border-t border-white/10">
-        <Container className="py-6 text-sm text-white/60">
-          {new Date().getFullYear()} {site.legalName}. All rights reserved.
+        <Container className="flex flex-wrap items-center justify-between gap-x-6 py-4 text-sm text-white/70">
+          <p>
+            {new Date().getFullYear()} {site.legalName}. All rights reserved.
+          </p>
+          <Link href="/privacy" className="flex min-h-11 items-center underline underline-offset-4 transition hover:text-white">
+            Privacy notice
+          </Link>
         </Container>
       </div>
     </footer>

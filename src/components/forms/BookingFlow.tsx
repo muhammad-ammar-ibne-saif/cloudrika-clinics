@@ -1,7 +1,6 @@
 "use client";
 
-import { useMemo, useReducer, type ReactNode } from "react";
-import { useFormState } from "react-dom";
+import { useActionState, useMemo, useReducer, type ReactNode } from "react";
 import { submitBooking } from "@/app/actions";
 import Icon from "@/components/ui/Icon";
 import { addMonths, monthsBetween, parseKey } from "@/lib/calendar";
@@ -19,6 +18,7 @@ import { initialState } from "@/lib/types";
 import Calendar from "./Calendar";
 import Confirmation from "./Confirmation";
 import { ChipGroup, Field, TextArea, TextInput } from "./Field";
+import PrivacyLink from "./PrivacyLink";
 import SubmitButton from "./SubmitButton";
 
 type Props = { slots: readonly number[]; now: number };
@@ -76,7 +76,7 @@ function Notice({ children }: { children: ReactNode }) {
 
 export default function BookingFlow(props: Props) {
   const [state, dispatch] = useReducer(reducer, props, init);
-  const [result, action] = useFormState(submitBooking, initialState);
+  const [result, action] = useActionState(submitBooking, initialState);
 
   const taken = result.status === "error" ? result.takenSlot : undefined;
   const errors = result.status === "error" ? result.errors : {};
@@ -243,7 +243,7 @@ export default function BookingFlow(props: Props) {
           <SubmitButton pendingLabel="Booking your call" disabled={slot === null}>
             Confirm booking
           </SubmitButton>
-          <p className="text-sm text-mute">We use your details only to run this call and follow up.</p>
+          <p className="text-sm text-mute">We use your details only to run this call and follow up. <PrivacyLink /></p>
         </div>
       </div>
     </form>

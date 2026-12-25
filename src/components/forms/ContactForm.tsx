@@ -1,14 +1,15 @@
 "use client";
 
-import { useFormState } from "react-dom";
+import { useActionState } from "react";
 import { submitContact } from "@/app/actions";
 import { treatmentOptions } from "@/lib/content";
 import { initialState } from "@/lib/types";
 import { ChipGroup, Field, TextArea, TextInput } from "./Field";
+import PrivacyLink from "./PrivacyLink";
 import SubmitButton from "./SubmitButton";
 
 export default function ContactForm() {
-  const [state, action] = useFormState(submitContact, initialState);
+  const [state, action] = useActionState(submitContact, initialState);
   const errors = state.status === "error" ? state.errors : {};
   const values = state.status === "error" ? state.values : {};
 
@@ -96,7 +97,7 @@ export default function ContactForm() {
         className="absolute left-[-9999px] h-0 w-0 opacity-0"
       />
       <SubmitButton pendingLabel="Sending">Send message</SubmitButton>
-      <p className="text-sm text-mute">We use your details only to reply to this message.</p>
+      <p className="text-sm text-mute">We use your details only to reply to this message. <PrivacyLink /></p>
     </form>
   );
 }

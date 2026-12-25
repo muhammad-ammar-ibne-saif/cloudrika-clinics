@@ -1,12 +1,12 @@
-import Cta from "@/components/sections/Cta";
+import Audit from "@/components/sections/Audit";
+import Dawn from "@/components/sections/Dawn";
 import Faq from "@/components/sections/Faq";
 import Hero from "@/components/sections/Hero";
 import HowItWorks from "@/components/sections/HowItWorks";
-import Journey from "@/components/sections/Journey";
 import Offers from "@/components/sections/Offers";
 import Pilot from "@/components/sections/Pilot";
+import SelfCheck from "@/components/sections/SelfCheck";
 import Software from "@/components/sections/Software";
-import Treatments from "@/components/sections/Treatments";
 import { faqs } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -41,14 +41,14 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <Hero />
-      <Journey />
+      <SelfCheck />
+      <Dawn />
       <Offers />
-      <HowItWorks />
       <Software />
-      <Treatments />
+      <HowItWorks />
       <Pilot />
       <Faq />
-      <Cta />
+      <Audit />
     </>
   );
 }

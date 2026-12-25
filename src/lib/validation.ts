@@ -1,6 +1,6 @@
-import { treatmentOptions } from "./content";
+import { offers, treatmentOptions } from "./content";
 import { TIMEZONES } from "./format";
-import type { BookingInput, CommonInput, ContactInput, FieldErrors } from "./types";
+import type { AuditInput, BookingInput, CommonInput, ContactInput, FieldErrors } from "./types";
 
 export type Parsed<T> = { ok: true; data: T } | { ok: false; errors: FieldErrors };
 
@@ -54,6 +54,30 @@ export const parseContact = (form: FormData): Parsed<ContactInput> => {
   if (Object.keys(errors).length > 0) return { ok: false, errors };
 
   return { ok: true, data: { ...values, message } };
+};
+
+export const parseAudit = (form: FormData): Parsed<AuditInput> => {
+  const { values, errors: common } = readCommon(form);
+  const errors: FieldErrors = {};
+  for (const key of ["name", "email", "clinic", "website"]) {
+    if (common[key]) errors[key] = common[key];
+  }
+  if (Object.keys(errors).length > 0) return { ok: false, errors };
+
+  const { name, email, clinic, website } = values;
+  const startWith = read(form, "startWith", 20);
+
+  return {
+    ok: true,
+    data: {
+      name,
+      email,
+      clinic,
+      website,
+      marketing: form.get("marketing") === "yes" ? "yes" : "no",
+      startWith: offers.some((offer) => offer.id === startWith) ? startWith : "",
+    },
+  };
 };
 
 export const parseBooking = (form: FormData): Parsed<BookingInput> => {

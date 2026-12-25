@@ -3,7 +3,7 @@ import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "rea
 const control =
   "w-full rounded-xl border bg-white px-4 text-base text-ink outline-none transition placeholder:text-ink/40 focus:border-curing focus:ring-4 focus:ring-curing/15";
 
-const tone = (error?: string): string => (error ? "border-gingiva-deep" : "border-shade");
+const tone = (error?: string): string => (error ? "border-gingiva-deep" : "border-mute/80");
 
 const describedBy = (name: string, error?: string): string | undefined =>
   error ? `${name}-error` : undefined;

@@ -1,61 +1,47 @@
-import ButtonLink from "@/components/ui/ButtonLink";
 import Container from "@/components/ui/Container";
-import Icon from "@/components/ui/Icon";
-import Reveal from "@/components/ui/Reveal";
 import { softwareAdds, softwareKeeps, softwareNotes } from "@/lib/content";
 
 export default function Software() {
   return (
-    <section id="software" className="scroll-mt-16 bg-white py-20 sm:py-28">
+    <section id="software" className="scroll-mt-16 bg-white py-16 sm:py-24">
       <Container>
-        <Reveal>
-          <h2 className="max-w-3xl text-4xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-5xl">
-            Keep your booking software. We work inside it.
-          </h2>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-mute">
-            Your diary, patient records and reception routine stay exactly as they are. We add the parts that
-            are usually missing.
+        <div className="grid gap-6 lg:grid-cols-2 lg:gap-16">
+          <h2 className="text-section font-semibold">Keep your booking software. We work inside it.</h2>
+          <p className="max-w-lg text-lg leading-relaxed text-mute lg:self-end">
+            Your diary, patient records and reception routine stay as they are. We add the parts that are
+            usually missing.
           </p>
-        </Reveal>
-        <div className="mt-12 grid gap-4 md:grid-cols-2">
-          <Reveal className="h-full">
-            <div className="h-full rounded-[2rem] bg-porcelain p-7 sm:p-10">
-              <h3 className="text-2xl font-semibold tracking-tight">Stays exactly as it is</h3>
-              <ul className="mt-6 flex flex-col gap-3.5">
-                {softwareKeeps.map((item) => (
-                  <li key={item} className="flex gap-3 text-base leading-relaxed">
-                    <Icon name="check" size={20} className="mt-0.5 shrink-0 text-mute" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-          <Reveal delay={100} className="h-full">
-            <div className="on-ink h-full rounded-[2rem] bg-ink p-7 text-white sm:p-10">
-              <h3 className="text-2xl font-semibold tracking-tight">What we add</h3>
-              <ul className="mt-6 flex flex-col gap-3.5">
-                {softwareAdds.map((item) => (
-                  <li key={item} className="flex gap-3 text-base leading-relaxed">
-                    <Icon name="check" size={20} className="mt-0.5 shrink-0 text-gingiva" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
         </div>
-        <div className="mt-14 grid gap-10 md:grid-cols-2 md:gap-16">
-          {softwareNotes.map((note, index) => (
-            <Reveal key={note.title} delay={index * 100}>
-              <h3 className="text-xl font-semibold tracking-tight">{note.title}</h3>
-              <p className="mt-2 text-base leading-relaxed text-mute">{note.text}</p>
-            </Reveal>
+        <div className="mt-10 grid overflow-hidden rounded-md sm:mt-14 lg:grid-cols-[1fr_1.25fr]">
+          <div className="bg-porcelain p-6 sm:p-10">
+            <h3 className="text-item font-semibold">What stays</h3>
+            <ul className="mt-5 text-base leading-relaxed">
+              {softwareKeeps.map((item) => (
+                <li key={item} className="border-t border-shade py-3">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="bg-curing p-6 text-white sm:p-10">
+            <h3 className="text-item font-semibold">What the assistant adds</h3>
+            <ul className="mt-5 text-base leading-relaxed">
+              {softwareAdds.map((item) => (
+                <li key={item} className="border-t border-white/40 py-3">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <dl className="mt-12 grid gap-8 lg:grid-cols-[1fr_1.25fr]">
+          {softwareNotes.map((note) => (
+            <div key={note.title} className="max-w-xl lg:pr-8">
+              <dt className="text-lg font-semibold">{note.title}</dt>
+              <dd className="mt-2 text-base leading-relaxed text-mute">{note.text}</dd>
+            </div>
           ))}
-        </div>
-        <Reveal className="mt-12">
-          <ButtonLink href="/book">Check if we work with your software</ButtonLink>
-        </Reveal>
+        </dl>
       </Container>
     </section>
   );

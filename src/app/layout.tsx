@@ -1,13 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Alexandria, IBM_Plex_Sans } from "next/font/google";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const font = localFont({
-  src: "./fonts/bricolage-grotesque.woff2",
-  weight: "200 800",
+const display = Alexandria({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+
+const body = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-body",
   display: "swap",
 });
 
@@ -32,17 +35,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#EFF3F6",
+  themeColor: "#0C2340",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={font.className}>
-      <head>
-        <noscript>
-          <style>{".reveal,.grow,.growx{opacity:1!important;transform:none!important}"}</style>
-        </noscript>
-      </head>
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
         <a
           href="#content"

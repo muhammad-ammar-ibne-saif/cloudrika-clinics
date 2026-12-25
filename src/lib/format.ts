@@ -4,7 +4,6 @@ import { SLOT_MS } from "./slots";
 export const TIMEZONES = [
   { id: "Asia/Dubai", label: "Dubai" },
   { id: "Europe/London", label: "London" },
-  { id: "Asia/Karachi", label: "Lahore" },
 ] as const;
 
 export type TimezoneId = (typeof TIMEZONES)[number]["id"];
